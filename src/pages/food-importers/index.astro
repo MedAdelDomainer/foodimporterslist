@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+import { CATEGORIES, plus } from '../../data/categories';
+import { itemListSchema, webPageSchema } from '../../lib/schema';
+const title = 'Food Importers Databases by Category (19 Lists)';
+const desc = 'Browse 19 specialised food importer databases: fruits, spices, seafood, dairy, olive oil, coffee and more. Compare buyer counts and find the right list for your products.';
+const total = CATEGORIES.reduce((s, c) => s + c.count, 0);
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Databases', href: '/food-importers/' }]}
+  schema={[webPageSchema(title, desc, '/food-importers/', 'CollectionPage'), itemListSchema('Food importer databases', [{ name: 'Complete Food Database', href: '/food-importers/complete-database/' }, ...CATEGORIES.map((c) => ({ name: c.name, href: `/food-importers/${c.slug}/` }))])]}>
+  <div class="wrap">
+    <h1 style="margin-top:28px">Food importer databases by category</h1>
+    <p class="lead muted" style="max-width:760px">Choose the database that matches your products. Each list covers importers, distributors and wholesalers worldwide, with purchasing contacts and company profiles. Many companies buy across several categories, which is why the combined total exceeds the 45,000 unique companies of the complete database.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Database</th><th>Buyers listed</th><th>Typical buyers</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/food-importers/complete-database/"><strong>Complete Food Database</strong></a></td><td><strong>45,000+</strong></td><td>All importers, distributors and wholesalers across 19 categories</td></tr>
+          {CATEGORIES.map((c) => (
+            <tr><td><a href={`/food-importers/${c.slug}/`}>{c.name}</a></td><td>{plus(c.count)}</td><td>{c.buyers.slice(0, 2).join(', ')}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Counts as listed by BestFoodImporters (Dec 2026). Sum across categories: {total.toLocaleString('en-US')} listings.</p>
+
+    <h2>Single category or complete database?</h2>
+    <div class="grid grid-2">
+      <div class="card"><h3>Single category (€449 / 6 months)</h3><p>Best if you sell one type of product, such as olive oil or spices, and want to focus your outreach on specialised buyers.</p></div>
+      <div class="card"><h3>Complete database (€899 / 6 months)</h3><p>Best if your range spans several categories, if you are a trader or broker, or if you want to find generalist distributors that buy many products.</p></div>
+    </div>
+    <CTA />
+  </div>
+</Base>

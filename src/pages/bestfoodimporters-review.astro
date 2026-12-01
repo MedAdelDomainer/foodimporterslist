@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { LINKS, STATS, PLANS } from '../data/site';
+import { faqSchema, articleSchema } from '../lib/schema';
+const title = 'BestFoodImporters Review 2026: Features, Pricing, Pros & Cons';
+const desc = 'An independent BestFoodImporters review: what the food importers database contains, data sources, features, pricing, pros and cons, and who it is best for.';
+const faqs = [
+  { q: 'Is BestFoodImporters legit?', a: 'Yes. BestFoodImporters is a B2B database operated by BestDataNet SRL, launched in 2009 by the team behind BestWineImporters. It is rated 4.7/5 on Trustpilot and exhibits partners such as major food trade fairs and export agencies on its website.' },
+  { q: 'How many importers does BestFoodImporters have?', a: 'The platform lists more than 45,000 food importers and distributors (45,225 in the complete package in December 2026) and around 62,000 contacts across 215 countries.' },
+  { q: 'How much does BestFoodImporters cost?', a: 'In December 2026, a Single Food Category plan was listed at €449 and the Complete Database at €899 for 6 months of access. Longer periods and promotional bonuses are sometimes available.' },
+  { q: 'Is there a free trial?', a: 'BestFoodImporters offers a free preview and a demo, rather than a classic free trial. You can see sample results before subscribing.' },
+  { q: 'How is it different from LinkedIn Sales Navigator or Apollo?', a: 'Generic B2B tools list all companies and staff. BestFoodImporters focuses only on food importers and distributors and on purchasing contacts, with food-specific filters by product and category.' },
+];
+---
+<Base title={title} description={desc} type="article" published="2026-08-11" modified="2026-12-01"
+  crumbs={[{ name: 'BestFoodImporters review', href: '/bestfoodimporters-review/' }]}
+  schema={[articleSchema({ title, description: desc, path: '/bestfoodimporters-review/', published: '2026-08-11', modified: '2026-12-01' }), faqSchema(faqs)]}>
+  <div class="wrap layout-2" style="margin-top:28px">
+    <article class="prose">
+      <span class="eyebrow">Independent review</span>
+      <h1>BestFoodImporters review</h1>
+      <p class="meta-line">Updated December 2026 · Food Importers List editorial team</p>
+      <p class="disclosure">We are an independent affiliate site. If you buy through our links we may earn a commission, at no extra cost to you. This does not change our assessment.</p>
+
+      <div class="card" style="margin:20px 0">
+        <h3 style="margin-top:0">Verdict in short</h3>
+        <p style="color:var(--ink)">BestFoodImporters is the most specialised food importers database we know of: food-only, focused on purchasing contacts, and easy to filter by product and country. It is a paid professional tool, so it makes most sense for companies with a clear export plan and the capacity to follow up leads.</p>
+        <div class="btns" style="margin-bottom:0"><a class="btn btn-primary btn-sm" href={LINKS.home} rel="sponsored nofollow noopener" target="_blank">Visit BestFoodImporters</a></div>
+      </div>
+
+      <h2>What is BestFoodImporters?</h2>
+      <p>BestFoodImporters is an online B2B database of food importers, distributors and wholesalers. It was launched in {STATS.since} by the company behind BestWineImporters, and is operated by BestDataNet SRL. The platform started as a spreadsheet of about 3,000 importers and has grown into a cloud search platform with AI-assisted research.</p>
+      <p>Its purpose is simple: help food producers and exporters find the companies that can buy and distribute their products abroad, and the people in charge of purchasing.</p>
+
+      <h2>What the database contains</h2>
+      <div class="table-wrap">
+        <table><tbody>
+          <tr><th>Companies</th><td>{STATS.companies} importers, distributors and wholesalers</td></tr>
+          <tr><th>Contacts</th><td>{STATS.contacts} contacts, mainly purchasing and management</td></tr>
+          <tr><th>Coverage</th><td>{STATS.countries} countries, {STATS.categories} food categories</td></tr>
+          <tr><th>Company data</th><td>Activity, products, brands, financials, headcount, social profiles</td></tr>
+          <tr><th>Contact data</th><td>Emails, direct phones, LinkedIn profiles</td></tr>
+          <tr><th>Updates</th><td>New importers added daily</td></tr>
+          <tr><th>Extras</th><td>Shipment data module, cold-email and trade fair templates</td></tr>
+        </tbody></table>
+      </div>
+
+      <h2>Data sources and quality</h2>
+      <p>According to the publisher, data comes from trade fair participation, shipping information, industry associations and submissions from importers themselves, then goes through manual and automated validation. As with any B2B database, coverage depends on the country and category: Europe and major import markets are generally the best covered.</p>
+
+      <h2>Key features</h2>
+      <ul class="check">
+        <li><strong>Product and market search:</strong> type a product (e.g. olive oil) and a country to get matching importers.</li>
+        <li><strong>Company profiles:</strong> check the brands and products a distributor already carries before contacting them.</li>
+        <li><strong>Contact reveal:</strong> purchasing managers with verified emails and phones, revealed with credits.</li>
+        <li><strong>Lists and export:</strong> save shortlists and export to CSV or CRM.</li>
+        <li><strong>AI company search:</strong> natural-language queries to speed up research.</li>
+      </ul>
+
+      <h2>Pricing</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Plan</th><th>Price</th><th>Credits</th><th>Scope</th></tr></thead>
+        <tbody>{PLANS.map((p) => <tr><td>{p.name}</td><td>{p.price} / {p.period}</td><td>{p.credits}</td><td>{p.scope}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted">Listed prices in December 2026. Renewal terms and taxes are shown at checkout. See our <a href="/pricing/">pricing guide</a>.</p>
+
+      <h2>Pros and cons</h2>
+      <div class="grid grid-2">
+        <div class="card"><h3>Pros</h3><ul class="check" style="margin:8px 0 0"><li>100% focused on food importers and distributors</li><li>Purchasing contacts, not just company names</li><li>Search by product, brand and market</li><li>Long track record (since 2009) and good reviews</li><li>Templates to start outreach quickly</li></ul></div>
+        <div class="card"><h3>Cons</h3><ul style="margin:8px 0 0;padding-left:1.1em"><li>Paid subscription with no classic free trial</li><li>Contact reveals and exports use credits</li><li>Coverage varies by country</li><li>Results depend on your follow-up and offer</li></ul></div>
+      </div>
+
+      <h2>Who is it best for?</h2>
+      <p>It suits food producers ready to export, export managers who need a pipeline, traders and brokers, and agencies supporting exporters. It is less suited to companies that have no export budget or no capacity to handle samples, quotes and follow-ups.</p>
+
+      <h2>Alternatives</h2>
+      <p>Other options include trade fair catalogues, government export agencies, shipment-data platforms and generic B2B tools. We compare them in <a href="/alternatives/">BestFoodImporters alternatives</a>.</p>
+
+      <FAQ items={faqs} title="BestFoodImporters: FAQ" />
+    </article>
+    <aside>
+      <div class="side-cta">
+        <h3 style="margin-top:0">Rating summary</h3>
+        <ul style="padding-left:1.1em;margin:0 0 12px" class="small">
+          <li>Specialisation: excellent</li>
+          <li>Contact quality: very good</li>
+          <li>Ease of use: very good</li>
+          <li>Value: good for active exporters</li>
+        </ul>
+        <a class="btn btn-primary btn-sm" href={LINKS.home} rel="sponsored nofollow noopener" target="_blank">Try the free preview</a>
+      </div>
+    </aside>
+  </div>
+  <div class="wrap"><CTA /></div>
+</Base>

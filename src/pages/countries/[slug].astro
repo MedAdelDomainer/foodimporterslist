@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import { COUNTRIES, type Country } from '../../data/countries';
+import { CATEGORIES, plus } from '../../data/categories';
+import { LINKS, aff } from '../../data/site';
+import { faqSchema, webPageSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return COUNTRIES.map((k) => ({ params: { slug: k.slug }, props: { k } }));
+}
+const { k } = Astro.props as { k: Country };
+const title = `Food Importers in ${k.name}: Distributors, Rules & Trade Fairs`;
+const desc = `How to find food importers and distributors in ${k.name}: market overview, import rules (${k.authority.split(' (')[0]}), trade fairs, import hubs and the categories in highest demand.`;
+const strong = k.strong.map((s) => CATEGORIES.find((c) => c.slug === s)!).filter(Boolean);
+const others = COUNTRIES.filter((x) => x.slug !== k.slug && x.region === k.region).slice(0, 5);
+---
+<Base title={title} description={desc}
+  crumbs={[{ name: 'Countries', href: '/countries/' }, { name: k.name, href: `/countries/${k.slug}/` }]}
+  schema={[webPageSchema(title, desc, `/countries/${k.slug}/`), faqSchema(k.faqs)]}>
+  <section class="hero" style="padding-top:36px">
+    <div class="wrap">
+      <span class="eyebrow">Market guide · {k.region}</span>
+      <h1>Food importers in {k.name}</h1>
+      <p class="lead">{k.summary} Here is what exporters need to know, and how to find the right importers and distributors.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href={LINKS.complete} rel="sponsored nofollow noopener" target="_blank">Find importers in {k.name} →</a>
+      </div>
+      <p class="disclosure">We may earn a commission from purchases via our links. Regulatory information is a general overview, not legal advice.</p>
+    </div>
+  </section>
+  <div class="wrap layout-2">
+    <article class="prose">
+      <h2>The {k.name} food import market</h2>
+      {k.intro.map((p) => <p>{p}</p>)}
+
+      <h2>Food categories in high demand</h2>
+      <p>Based on import structure and distributor activity, these categories offer strong opportunities in {k.name}:</p>
+      <div class="grid grid-2">
+        {strong.map((c) => (
+          <a class="card" href={`/food-importers/${c.slug}/`}><h3>{c.name}</h3><p>{plus(c.count)} buyers worldwide in this database</p></a>
+        ))}
+      </div>
+
+      <h2>Import rules and authority</h2>
+      <p><strong>Competent authority:</strong> {k.authority}.</p>
+      <ul class="check">{k.rules.map((r) => <li>{r}</li>)}</ul>
+
+      <h2>Main import hubs</h2>
+      <ul class="tags">{k.hubs.map((h) => <li>{h}</li>)}</ul>
+
+      <h2>Trade fairs to meet {k.name} buyers</h2>
+      <ul>{k.fairs.map((f) => <li>{f}</li>)}</ul>
+
+      <h2>Tips to sell to {k.name} importers</h2>
+      <ol>{k.tips.map((t) => <li>{t}</li>)}</ol>
+
+      <h2>How to find importers in {k.name}</h2>
+      <p>The fastest route is a specialised food importers database: filter companies by country = {k.name} and by your product category, review profiles (activity, brands carried, size) and reach their purchasing managers. Combine this with a trade fair visit to turn emails into meetings.</p>
+      <div class="btns">
+        <a class="btn btn-green" href={LINKS.complete} rel="sponsored nofollow noopener" target="_blank">Search {k.name} importers</a>
+        <a class="btn btn-ghost" href="/blog/b2b-food-buyer-outreach-strategies/">Outreach strategies</a>
+      </div>
+
+      <FAQ items={k.faqs} title={`Food importers in ${k.name}: FAQ`} />
+    </article>
+    <aside>
+      <div class="side-cta">
+        <h3 style="margin-top:0">{k.name} buyers</h3>
+        <p class="small muted">Importers, distributors and wholesalers with purchasing contacts, filterable by product.</p>
+        <a class="btn btn-primary btn-sm" href={LINKS.complete} rel="sponsored nofollow noopener" target="_blank">Open the database</a>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>By category</h3>
+        <ul style="padding-left:1.1em;margin:0">{strong.map((c) => <li><a href={aff(c.bfi)} rel="sponsored nofollow noopener" target="_blank">{c.name} importers</a></li>)}</ul>
+      </div>
+      {others.length > 0 && (
+        <div class="card" style="margin-top:16px">
+          <h3>Other {k.region} markets</h3>
+          <ul style="padding-left:1.1em;margin:0">{others.map((o) => <li><a href={`/countries/${o.slug}/`}>Food importers in {o.name}</a></li>)}</ul>
+        </div>
+      )}
+    </aside>
+  </div>
+  <div class="wrap"><CTA title={`Start selling in ${k.name}`} /></div>
+</Base>

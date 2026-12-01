@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { webPageSchema } from '../lib/schema';
+const title = 'About Food Importers List';
+const desc = 'Food Importers List is an independent guide helping food exporters find importers, distributors and B2B buyers worldwide.';
+---
+<Base title={title} description={desc} crumbs={[{ name: 'About', href: '/about/' }]} schema={[webPageSchema(title, desc, '/about/', 'AboutPage')]}>
+  <div class="wrap narrow prose" style="margin-top:28px">
+    <h1>About Food Importers List</h1>
+    <p>FoodImportersList.com is an independent resource for food producers, exporters, traders and brokers who want to find importers and distributors in new markets.</p>
+    <h2>What we do</h2>
+    <ul>
+      <li>Explain, category by category and country by country, how food import markets work.</li>
+      <li>Publish practical guides on finding buyers, outreach and regulations.</li>
+      <li>Review the tools exporters can use, and recommend the one we consider the most useful: the BestFoodImporters database.</li>
+    </ul>
+    <h2>Our editorial approach</h2>
+    <p>Figures such as company counts and prices come from the publishers' official pages and are dated. Regulatory information is a general overview and should be confirmed with the competent authorities. We update our pages regularly.</p>
+    <h2>Independence and affiliation</h2>
+    <p>We are not owned by or affiliated with BestFoodImporters or BestDataNet SRL. We take part in their affiliate programme, which means we may earn a commission when you purchase through our links, at no extra cost to you. Read our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+    <h2>Contact</h2>
+    <p>Questions, corrections or partnership ideas? <a href="/contact/">Get in touch</a>.</p>
+  </div>
+</Base>

@@ -1,0 +1,17 @@
+---
+import { LINKS, PROMO } from '../data/site';
+interface Props { title?: string; text?: string; href?: string; label?: string }
+const {
+  title = 'Build your food-export prospect list today',
+  text = 'Search 45,000+ verified food importers and distributors in 215 countries, then contact their purchasing managers directly.',
+  href = LINKS.complete,
+  label = 'Get database access',
+} = Astro.props;
+---
+<div class="cta-box">
+  <div>
+    <h2>{title}</h2>
+    <p>{text}{PROMO.enabled && <> Use code <strong>{PROMO.code}</strong> for {PROMO.percent}% off.</>}</p>
+  </div>
+  <a class="btn btn-primary" href={href} rel="sponsored nofollow noopener" target="_blank">{label} →</a>
+</div>

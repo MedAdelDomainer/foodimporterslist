@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+import { COUNTRIES } from '../../data/countries';
+import { itemListSchema, webPageSchema } from '../../lib/schema';
+const title = 'Food Importers by Country: Market Guides for Exporters';
+const desc = 'Find food importers by country: Germany, France, USA, UK, UAE, Saudi Arabia and more. Import rules, trade fairs, hubs and the food categories in demand.';
+const regions = [...new Set(COUNTRIES.map((c) => c.region))];
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Countries', href: '/countries/' }]}
+  schema={[webPageSchema(title, desc, '/countries/', 'CollectionPage'), itemListSchema('Food importer market guides', COUNTRIES.map((c) => ({ name: `Food importers in ${c.name}`, href: `/countries/${c.slug}/` })))]}>
+  <div class="wrap">
+    <h1 style="margin-top:28px">Food importers by country</h1>
+    <p class="lead muted" style="max-width:760px">Each guide explains how the market works, who regulates food imports, where importers are located, which trade fairs to attend and which categories are in demand. The database itself covers 215 countries.</p>
+    {regions.map((r) => (
+      <section>
+        <h2>{r}</h2>
+        <div class="grid grid-3">
+          {COUNTRIES.filter((c) => c.region === r).map((c) => (
+            <a class="card" href={`/countries/${c.slug}/`}><h3>Food importers in {c.name}</h3><p>{c.summary}</p></a>
+          ))}
+        </div>
+      </section>
+    ))}
+    <CTA />
+  </div>
+</Base>

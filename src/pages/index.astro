@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { LINKS, STATS } from '../data/site';
+import { CATEGORIES, plus } from '../data/categories';
+import { COUNTRIES } from '../data/countries';
+import { faqSchema, itemListSchema } from '../lib/schema';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.updated - +a.data.updated).slice(0, 6);
+
+const faqs = [
+  { q: 'What is a food importers list?', a: 'A food importers list is a database of companies that import, distribute or wholesale food products, with their profile, product focus and contact details. Exporters use it to find buyers in new markets without spending months on manual research.' },
+  { q: 'Which food importers database do you recommend?', a: 'We recommend BestFoodImporters, a specialised B2B database running since 2009 that lists more than 45,000 food importers and distributors in 215 countries, with purchasing contacts, company data and product search.' },
+  { q: 'How much does a food importers database cost?', a: 'At BestFoodImporters, a single food category costs €449 and the complete database €899 for 6 months of access (prices listed in December 2026; check the official pricing page for current offers).' },
+  { q: 'Can I search importers by product and country?', a: 'Yes. You can combine a product or category with a target country or region, review company profiles and export the contacts you need to your CRM.' },
+  { q: 'Is the data verified?', a: 'BestFoodImporters combines trade fair data, shipping information, industry associations and importer submissions, with manual and automated validation. Coverage varies by country and category.' },
+  { q: 'Is FoodImportersList.com the official BestFoodImporters website?', a: 'No. FoodImportersList.com is an independent guide. We recommend BestFoodImporters and may earn a commission when you buy through our links, at no extra cost to you.' },
+];
+const desc = 'Find food importers, distributors and wholesalers worldwide. Compare 19 food importer databases, 45,000+ verified buyers in 215 countries, and get export guides.';
+---
+<Base title="Food Importers List | Global Food Importers & Distributors Database" description={desc}
+  schema={[faqSchema(faqs), itemListSchema('Food importer databases by category', CATEGORIES.map((c) => ({ name: `${c.name} importers`, href: `/food-importers/${c.slug}/` })))]}>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Food importers database · Updated {new Date().getFullYear()}</span>
+      <h1>The food importers list for exporters who want <span class="hl">real buyers</span></h1>
+      <p class="lead">Find importers, distributors and wholesalers for your food products in 215 countries. Search by product and market, review company profiles and contact purchasing managers directly.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href={LINKS.complete} rel="sponsored nofollow noopener" target="_blank">Access 45,000+ importers →</a>
+        <a class="btn btn-ghost" href="/food-importers/">Browse by category</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>{STATS.companies}</b><span>food importers &amp; distributors</span></div>
+        <div class="stat"><b>{STATS.contacts}</b><span>purchasing contacts</span></div>
+        <div class="stat"><b>{STATS.countries}</b><span>countries covered</span></div>
+        <div class="stat"><b>{STATS.categories}</b><span>food categories</span></div>
+      </div>
+      <p class="disclosure">Independent guide. We may earn a commission from purchases made via our links. <a href="/affiliate-disclosure/">Disclosure</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Why exporters use a food importers list</h2>
+    <div class="grid grid-3">
+      <div class="card"><h3>Skip months of research</h3><p>Instead of searching company by company on Google, trade fair catalogues and LinkedIn, start from a ready list of food buyers filtered by product and country.</p></div>
+      <div class="card"><h3>Reach the right person</h3><p>Generic info@ addresses rarely answer. A specialised database gives you purchasing and import managers, the people who actually choose suppliers.</p></div>
+      <div class="card"><h3>Enter new markets faster</h3><p>Compare buyer density across countries, identify the distributors that already carry similar products and build a shortlist before your next trade fair.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>How to find food importers in 4 steps</h2>
+    <div class="grid grid-4 steps">
+      <div class="card"><h3>Pick your product</h3><p>Choose one of 19 food categories or search by product and brand.</p></div>
+      <div class="card"><h3>Choose a market</h3><p>Filter importers by country or region, from Germany to the Gulf.</p></div>
+      <div class="card"><h3>Find contacts</h3><p>Open company profiles and reveal purchasing contacts, emails and phones.</p></div>
+      <div class="card"><h3>Build your shortlist</h3><p>Export to your CRM and start a targeted outreach campaign.</p></div>
+    </div>
+  </section>
+
+  <div class="section-alt">
+    <div class="wrap">
+      <h2 style="margin-top:0">Food importer databases by category</h2>
+      <p class="muted">Each category is a specialised database of importers, distributors and wholesalers. Choose yours to see buyer types, key markets and export tips.</p>
+      <div class="grid grid-4">
+        <a class="card" href="/food-importers/complete-database/" style="border-color:var(--green)">
+          <h3>Complete Food Database</h3><p>All 19 categories in one subscription.</p><span class="count">45,000+ companies</span>
+        </a>
+        {CATEGORIES.map((c) => (
+          <a class="card" href={`/food-importers/${c.slug}/`}>
+            <h3>{c.name}</h3><p>{c.summary}</p><span class="count">{plus(c.count)} companies</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <h2>Find food importers by country</h2>
+    <p class="muted">Market guides with regulations, trade fairs, import hubs and the food categories in highest demand.</p>
+    <ul class="tags">
+      {COUNTRIES.map((c) => <li style="background:none;padding:0"><a href={`/countries/${c.slug}/`}>Food importers in {c.name}</a></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <h2>Our recommended database: BestFoodImporters</h2>
+    <div class="grid grid-2">
+      <div>
+        <p>After comparing directories, trade-data platforms and generic B2B tools, we recommend <strong>BestFoodImporters</strong> for food exporters. It is built only for the food industry, has been running since {STATS.since}, and focuses on the contacts that matter: importers, distributors and their purchasing managers.</p>
+        <ul class="check">
+          <li>45,000+ food importers and distributors in 215 countries</li>
+          <li>Purchasing contacts with emails, phones and LinkedIn profiles</li>
+          <li>Search by product, brand and target market</li>
+          <li>Company financials and headcount for qualification</li>
+          <li>New importers added daily, export to CSV/CRM</li>
+          <li>Rated {STATS.trustpilot}/5 on Trustpilot</li>
+        </ul>
+        <div class="btns">
+          <a class="btn btn-green" href="/bestfoodimporters-review/">Read our full review</a>
+          <a class="btn btn-ghost" href="/pricing/">See pricing</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Who is it for?</h3>
+        <ul class="check" style="margin-top:12px">
+          <li>Food producers and manufacturers looking for export buyers</li>
+          <li>Export managers building a prospect pipeline</li>
+          <li>Traders and brokers sourcing distribution partners</li>
+          <li>Trade promotion agencies and export consultants</li>
+          <li>Companies preparing a trade fair such as SIAL, Anuga or Gulfood</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Latest export guides</h2>
+    <div class="grid grid-3">
+      {posts.map((p) => (
+        <a class="card" href={`/blog/${p.id}/`}><h3>{p.data.title}</h3><p>{p.data.description}</p></a>
+      ))}
+    </div>
+    <p style="margin-top:16px"><a href="/blog/">All guides →</a></p>
+  </section>
+
+  <div class="wrap narrow">
+    <FAQ items={faqs} />
+  </div>
+  <div class="wrap"><CTA /></div>
+</Base>

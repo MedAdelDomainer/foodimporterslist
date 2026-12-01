@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import { CATEGORIES, plus, fmt, type Category } from '../../data/categories';
+import { COUNTRIES } from '../../data/countries';
+import { aff, LINKS, PLANS } from '../../data/site';
+import { faqSchema, webPageSchema } from '../../lib/schema';
+import { getCollection } from 'astro:content';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: Category };
+const link = aff(c.bfi);
+const title = `${c.name} Importers Database: ${plus(c.count)} Buyers`;
+const desc = `Find ${c.name.toLowerCase()} importers, distributors and wholesalers worldwide: ${plus(c.count)} companies, key import markets, buyer types, certifications and export tips.`;
+const countries = COUNTRIES.filter((k) => k.strong.includes(c.slug));
+const idx = CATEGORIES.indexOf(c);
+const related = [1, 2, 3, 4].map((n) => CATEGORIES[(idx + n) % CATEGORIES.length]);
+const posts = (await getCollection('blog')).filter((p) => p.data.related?.includes(c.slug)).slice(0, 3);
+const guides = posts.length ? posts : (await getCollection('blog')).slice(0, 3);
+---
+<Base title={title} description={desc}
+  crumbs={[{ name: 'Databases', href: '/food-importers/' }, { name: `${c.name} importers`, href: `/food-importers/${c.slug}/` }]}
+  schema={[webPageSchema(title, desc, `/food-importers/${c.slug}/`), faqSchema(c.faqs)]}>
+  <section class="hero" style="padding-top:36px">
+    <div class="wrap">
+      <span class="eyebrow">Food importers database</span>
+      <h1>{c.name} importers &amp; distributors</h1>
+      <p class="lead">{c.summary} Search {plus(c.count)} buyers by product and country, and contact their purchasing managers directly.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href={link} rel="sponsored nofollow noopener" target="_blank">Access {c.name} importers →</a>
+        <a class="btn btn-ghost" href={LINKS.complete} rel="sponsored nofollow noopener" target="_blank">Get all 19 categories</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>{fmt(c.count)}</b><span>{c.name.toLowerCase()} buyers</span></div>
+        <div class="stat"><b>215</b><span>countries searchable</span></div>
+        <div class="stat"><b>Daily</b><span>new importers added</span></div>
+        <div class="stat"><b>€449</b><span>per category / 6 months</span></div>
+      </div>
+      <p class="disclosure">Company count as listed by BestFoodImporters (Dec 2026). We may earn a commission from purchases via our links.</p>
+    </div>
+  </section>
+
+  <div class="wrap layout-2">
+    <article class="prose">
+      <h2>About the {c.name} importers database</h2>
+      {c.intro.map((p) => <p>{p}</p>)}
+
+      <h2>Products covered</h2>
+      <ul class="check">{c.products.map((p) => <li>{p}</li>)}</ul>
+
+      <h2>Who buys {c.name.toLowerCase()}?</h2>
+      <p>The database groups several types of buyers. Identifying the right type for your product is the fastest way to get replies:</p>
+      <ul class="check">{c.buyers.map((b) => <li>{b}</li>)}</ul>
+
+      <h2>Key import markets</h2>
+      <p>Strong import demand for {c.name.toLowerCase()} can be found in markets such as:</p>
+      <ul class="tags">{c.markets.map((m) => {
+        const k = COUNTRIES.find((x) => x.name === m);
+        return <li style={k ? 'background:none;padding:0' : ''}>{k ? <a href={`/countries/${k.slug}/`}>{m}</a> : m}</li>;
+      })}</ul>
+
+      <h2>Trade data and requirements</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th>Customs classification</th><td>{c.hs}</td></tr>
+            <tr><th>Common certifications</th><td>{c.certs.join(' · ')}</td></tr>
+            <tr><th>Key trade fairs</th><td>{c.fairs.join(' · ')}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Requirements vary by destination market. Always confirm with the importer and the competent authority before shipping.</p>
+
+      <h2>Export tips for {c.name.toLowerCase()} suppliers</h2>
+      <ol>{c.tips.map((t) => <li>{t}</li>)}</ol>
+
+      <h2>What you get with this database</h2>
+      <ul class="check">
+        <li>Company profiles: activity, products, brands, size and financial data</li>
+        <li>Purchasing and import managers with emails, phones and LinkedIn</li>
+        <li>Filters by product, country, region and company type</li>
+        <li>Export to CSV or your CRM, using plan credits</li>
+        <li>Cold-email and trade fair templates included</li>
+      </ul>
+
+      <h2>Pricing for this category</h2>
+      <div class="grid grid-2">
+        {PLANS.map((p) => (
+          <div class={`plan ${p.best ? 'best' : ''}`}>
+            {p.best && <span class="badge">Best value</span>}
+            <h3 style="margin-top:0">{p.name}</h3>
+            <div class="price">{p.price} <small>/ {p.period}</small></div>
+            <p class="small muted">{p.scope} · {p.credits}</p>
+            <a class={`btn ${p.best ? 'btn-green' : 'btn-ghost'} btn-sm`} href={p.best ? LINKS.complete : link} rel="sponsored nofollow noopener" target="_blank">Choose plan</a>
+          </div>
+        ))}
+      </div>
+      <p class="small muted" style="margin-top:12px">Prices as listed on bestfoodimporters.com in December 2026; taxes and final terms are shown at checkout. <a href="/pricing/">Pricing explained</a>.</p>
+
+      <FAQ items={c.faqs} title={`${c.name} importers: FAQ`} />
+    </article>
+
+    <aside>
+      <div class="side-cta">
+        <h3 style="margin-top:0">{c.name} buyers</h3>
+        <p class="small muted">{fmt(c.count)} importers, distributors and wholesalers in one searchable database.</p>
+        <a class="btn btn-primary btn-sm" href={link} rel="sponsored nofollow noopener" target="_blank">View the database</a>
+      </div>
+      {countries.length > 0 && (
+        <div class="card" style="margin-top:16px">
+          <h3>Top markets</h3>
+          <ul style="padding-left:1.1em;margin:0">{countries.map((k) => <li><a href={`/countries/${k.slug}/`}>{c.name} importers in {k.name}</a></li>)}</ul>
+        </div>
+      )}
+      <div class="card" style="margin-top:16px">
+        <h3>Related databases</h3>
+        <ul style="padding-left:1.1em;margin:0">{related.map((r) => <li><a href={`/food-importers/${r.slug}/`}>{r.name}</a></li>)}</ul>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Export guides</h3>
+        <ul style="padding-left:1.1em;margin:0">{guides.map((g) => <li><a href={`/blog/${g.id}/`}>{g.data.title}</a></li>)}</ul>
+      </div>
+    </aside>
+  </div>
+  <div class="wrap"><CTA title={`Find ${c.name.toLowerCase()} buyers now`} text={`Access ${plus(c.count)} ${c.name.toLowerCase()} importers and distributors with purchasing contacts.`} href={link} label="Get access" /></div>
+</Base>

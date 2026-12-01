@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { LINKS } from '../data/site';
+import { faqSchema, articleSchema } from '../lib/schema';
+const title = 'BestFoodImporters Alternatives: 6 Ways to Find Food Importers Compared';
+const desc = 'Compare the main ways to find food importers: specialised databases, trade fairs, export agencies, shipment data, B2B marketplaces and LinkedIn. Pros, cons and costs.';
+const rows = [
+  ['Specialised food importer database (BestFoodImporters)', 'Food-only buyers with purchasing contacts, search by product and country', 'Paid subscription', 'Building a targeted prospect list fast'],
+  ['Trade fairs (SIAL, Anuga, Gulfood…)', 'Face-to-face meetings, strong trust', 'Stand and travel costs are high', 'Closing deals and meeting shortlisted buyers'],
+  ['Government export agencies', 'Market studies, B2B missions, often subsidised', 'Limited contact depth, slow', 'First market exploration'],
+  ['Shipment / customs data platforms', 'See who actually imports a product (by HS code)', 'Few contacts, coverage limited to some countries', 'Competitor and volume analysis'],
+  ['B2B marketplaces', 'Inbound requests, low entry cost', 'Many low-quality leads, price pressure', 'Commodity products'],
+  ['LinkedIn / generic B2B tools', 'Large reach, good for networking', 'Not food-specific, hard to find buyers', 'Researching people at known companies'],
+];
+const faqs = [
+  { q: 'What is the best alternative to BestFoodImporters?', a: 'There is no single equivalent food-only database with the same focus. Most exporters combine a specialised database with trade fairs and, where available, export agency programmes.' },
+  { q: 'Can I find food importers for free?', a: 'Partly: trade fair exhibitor lists, association directories and government agencies are free or cheap, but they require much more manual research and rarely include purchasing contacts.' },
+  { q: 'Is shipment data better than a database?', a: 'Shipment data shows who imports what in some countries, but rarely gives contacts. It complements a buyer database rather than replacing it.' },
+];
+---
+<Base title={title} description={desc} type="article" published="2026-08-11" modified="2026-12-01"
+  crumbs={[{ name: 'Alternatives', href: '/alternatives/' }]}
+  schema={[articleSchema({ title, description: desc, path: '/alternatives/', published: '2026-08-11', modified: '2026-12-01' }), faqSchema(faqs)]}>
+  <div class="wrap narrow prose" style="margin-top:28px">
+    <h1>BestFoodImporters alternatives compared</h1>
+    <p class="meta-line">Updated December 2026</p>
+    <p>There are several ways to find importers and distributors for food products. Each has a role. Here is how they compare, so you can build the right mix for your budget and markets.</p>
+  </div>
+  <div class="wrap">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Method</th><th>Strengths</th><th>Limits</th><th>Best for</th></tr></thead>
+        <tbody>{rows.map((r) => <tr>{r.map((x, i) => (i === 0 ? <td><strong>{x}</strong></td> : <td>{x}</td>))}</tr>)}</tbody>
+      </table>
+    </div>
+  </div>
+  <div class="wrap narrow prose">
+    <h2>Our recommended combination</h2>
+    <ol>
+      <li><strong>Build your list</strong> with a specialised database filtered by product and country.</li>
+      <li><strong>Qualify</strong> companies by checking the brands they carry and their size.</li>
+      <li><strong>Contact</strong> purchasing managers with a short, specific offer.</li>
+      <li><strong>Meet</strong> the most interested buyers at a trade fair or by video call.</li>
+    </ol>
+    <p>This approach turns a trade fair from a lottery into a series of planned meetings.</p>
+    <div class="btns"><a class="btn btn-primary" href={LINKS.complete} rel="sponsored nofollow noopener" target="_blank">Start with the database</a><a class="btn btn-ghost" href="/bestfoodimporters-review/">Read our review</a></div>
+    <FAQ items={faqs} />
+  </div>
+  <div class="wrap"><CTA /></div>
+</Base>

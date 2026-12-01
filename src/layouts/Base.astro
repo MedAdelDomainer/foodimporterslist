@@ -1,0 +1,167 @@
+---
+import '../styles/global.css';
+import { SITE, NAV, PROMO, LINKS } from '../data/site';
+import { CATEGORIES } from '../data/categories';
+
+interface Crumb { name: string; href: string }
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  image?: string;
+  crumbs?: Crumb[];
+  schema?: object[];
+  noindex?: boolean;
+  published?: string;
+  modified?: string;
+}
+const { title, description, type = 'website', image = '/og-default.png', crumbs = [], schema = [], noindex = false, published, modified } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const ogImage = new URL(image, SITE.url).href;
+const path = Astro.url.pathname;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.name,
+  url: SITE.url + '/',
+  logo: `${SITE.url}/logo.png`,
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  name: SITE.name,
+  url: SITE.url + '/',
+  inLanguage: 'en',
+  publisher: { '@id': `${SITE.url}/#organization` },
+};
+const breadcrumb = crumbs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: new URL(c.href, SITE.url).href,
+      })),
+    }
+  : null;
+const allSchema = [org, website, ...(breadcrumb ? [breadcrumb] : []), ...schema];
+const fullTitle = path === "/" || title.length > 45 ? title : `${title} | ${SITE.name}`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {!noindex && <link rel="canonical" href={canonical} />}
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+  <meta name="theme-color" content="#0f6b4f" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:type" content={type} />
+  <meta property="og:site_name" content={SITE.domain} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  {published && <meta property="article:published_time" content={published} />}
+  {modified && <meta property="article:modified_time" content={modified} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content={SITE.twitter} />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+</head>
+<body>
+  {PROMO.enabled && (
+    <div class="promo">
+      Exclusive offer: <strong>{PROMO.percent}% off</strong> with code <strong>{PROMO.code}</strong> until {PROMO.until} —
+      <a href={LINKS.pricing} rel="sponsored nofollow noopener" target="_blank">see plans</a>
+    </div>
+  )}
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="Food Importers List — home">
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0f6b4f"/><path d="M32 13c9 6 13 14 13 22a13 13 0 0 1-26 0c0-8 4-16 13-22z" fill="#f2b632"/><path d="M32 24v26M32 38l-7-6M32 33l7-6" stroke="#0f6b4f" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+        <span>Food Importers <b>List</b></span>
+      </a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="const n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        {NAV.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <a class="btn btn-primary btn-sm" href={LINKS.complete} rel="sponsored nofollow noopener" target="_blank">Get access</a>
+      </nav>
+    </div>
+  </header>
+
+  {crumbs.length > 0 && (
+    <nav class="crumbs wrap" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        {crumbs.map((c, i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}</li>)}
+      </ol>
+    </nav>
+  )}
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="logo" href="/" style="color:#fff"><span>Food Importers <b style="color:var(--amber)">List</b></span></a>
+          <p style="margin-top:12px">Independent guide to finding food importers, distributors and B2B buyers worldwide. We review and recommend the BestFoodImporters database.</p>
+          <p class="small">Affiliate disclosure: we may earn a commission when you purchase through our links, at no extra cost to you. <a href="/affiliate-disclosure/">Learn more</a>.</p>
+        </div>
+        <div>
+          <h4>Databases</h4>
+          <ul>
+            <li><a href="/food-importers/complete-database/">Complete database</a></li>
+            {CATEGORIES.slice(0, 7).map((c) => <li><a href={`/food-importers/${c.slug}/`}>{c.name}</a></li>)}
+            <li><a href="/food-importers/">All 19 categories →</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Markets</h4>
+          <ul>
+            <li><a href="/countries/germany/">Germany</a></li>
+            <li><a href="/countries/france/">France</a></li>
+            <li><a href="/countries/united-states/">United States</a></li>
+            <li><a href="/countries/united-kingdom/">United Kingdom</a></li>
+            <li><a href="/countries/united-arab-emirates/">UAE</a></li>
+            <li><a href="/countries/saudi-arabia/">Saudi Arabia</a></li>
+            <li><a href="/countries/">All countries →</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/bestfoodimporters-review/">BestFoodImporters review</a></li>
+            <li><a href="/pricing/">Pricing explained</a></li>
+            <li><a href="/alternatives/">Alternatives compared</a></li>
+            <li><a href="/blog/">Export guides</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        © {new Date().getFullYear()} {SITE.domain} · Independent affiliate site, not operated by BestFoodImporters ·
+        <a href="/affiliate-disclosure/">Affiliate disclosure</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

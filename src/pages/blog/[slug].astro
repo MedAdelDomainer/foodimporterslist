@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import { getCollection, render } from 'astro:content';
+import { CATEGORIES } from '../../data/categories';
+import { LINKS } from '../../data/site';
+import { articleSchema, faqSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const d = post.data;
+const path = `/blog/${post.id}/`;
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const nice = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const rel = (d.related ?? []).map((s) => CATEGORIES.find((c) => c.slug === s)).filter(Boolean) as typeof CATEGORIES;
+const others = (await getCollection('blog')).filter((p) => p.id !== post.id).slice(0, 4);
+const h2 = headings.filter((h) => h.depth === 2);
+const schema: object[] = [articleSchema({ title: d.title, description: d.description, path, published: iso(d.published), modified: iso(d.updated) })];
+if (d.faqs?.length) schema.push(faqSchema(d.faqs));
+---
+<Base title={d.title} description={d.description} type="article" published={iso(d.published)} modified={iso(d.updated)}
+  crumbs={[{ name: 'Guides', href: '/blog/' }, { name: d.title, href: path }]} schema={schema}>
+  <div class="wrap layout-2" style="margin-top:28px">
+    <article class="prose">
+      <h1>{d.title}</h1>
+      <p class="meta-line">Updated {nice(d.updated)} · Food Importers List editorial team</p>
+      <Content />
+      {d.faqs?.length && <FAQ items={d.faqs} />}
+      <p class="disclosure">This guide contains affiliate links to BestFoodImporters. We may earn a commission at no extra cost to you.</p>
+    </article>
+    <aside>
+      {h2.length > 2 && (
+        <nav class="card toc" aria-label="Table of contents">
+          <strong>In this guide</strong>
+          <ol>{h2.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )}
+      <div class="side-cta" style="margin-top:16px">
+        <h3 style="margin-top:0">Find food importers</h3>
+        <p class="small muted">45,000+ importers and distributors in 215 countries, with purchasing contacts.</p>
+        <a class="btn btn-primary btn-sm" href={LINKS.complete} rel="sponsored nofollow noopener" target="_blank">Access the database</a>
+      </div>
+      {rel.length > 0 && (
+        <div class="card" style="margin-top:16px">
+          <h3>Related databases</h3>
+          <ul style="padding-left:1.1em;margin:0">{rel.map((c) => <li><a href={`/food-importers/${c.slug}/`}>{c.name} importers</a></li>)}</ul>
+        </div>
+      )}
+      <div class="card" style="margin-top:16px">
+        <h3>More guides</h3>
+        <ul style="padding-left:1.1em;margin:0">{others.map((o) => <li><a href={`/blog/${o.id}/`}>{o.data.title}</a></li>)}</ul>
+      </div>
+    </aside>
+  </div>
+  <div class="wrap"><CTA /></div>
+</Base>

@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+import { getCollection } from 'astro:content';
+import { itemListSchema, webPageSchema } from '../../lib/schema';
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.updated - +a.data.updated);
+const title = 'Food Export Guides: Find Importers, Buyers and Distributors';
+const desc = 'Practical guides for food exporters: finding verified importers, B2B outreach, import regulations, choosing a food importers database and entering new markets.';
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Guides', href: '/blog/' }]}
+  schema={[webPageSchema(title, desc, '/blog/', 'CollectionPage'), itemListSchema('Food export guides', posts.map((p) => ({ name: p.data.title, href: `/blog/${p.id}/` })))]}>
+  <div class="wrap">
+    <h1 style="margin-top:28px">Food export guides</h1>
+    <p class="lead muted" style="max-width:760px">Step-by-step guides to find food importers, contact B2B buyers and grow your exports.</p>
+    <div class="grid grid-3">
+      {posts.map((p) => <a class="card" href={`/blog/${p.id}/`}><h3>{p.data.title}</h3><p>{p.data.description}</p></a>)}
+    </div>
+    <CTA />
+  </div>
+</Base>

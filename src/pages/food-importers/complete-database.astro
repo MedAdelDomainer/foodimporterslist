@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import { CATEGORIES, plus } from '../../data/categories';
+import { COUNTRIES } from '../../data/countries';
+import { LINKS, PLANS, STATS } from '../../data/site';
+import { faqSchema, webPageSchema } from '../../lib/schema';
+const title = 'Complete Food Importers Database: 45,000+ Buyers in 215 Countries';
+const desc = 'Access the complete global food importers database: 45,000+ importers, distributors and wholesalers across 19 food categories and 215 countries, with purchasing contacts.';
+const faqs = [
+  { q: 'What does the complete food importers database include?', a: 'All 19 food categories of BestFoodImporters in one subscription: more than 45,000 importers, distributors and wholesalers in 215 countries, with company profiles and purchasing contacts.' },
+  { q: 'How much does the complete database cost?', a: 'The Complete Database plan was listed at €899 for 6 months of access in December 2026, with 7,000–15,000 credits for contact reveals and exports. Check the official pricing page for current offers.' },
+  { q: 'Is the complete database better than a single category?', a: 'It is the better choice if you sell several product types, work as a trader or broker, or want to reach generalist distributors. If you sell a single product type, a single category can be enough.' },
+  { q: 'Can I export the contacts?', a: 'Yes. Contacts and companies can be exported to CSV or your CRM, using the credits included in your plan.' },
+];
+const plan = PLANS.find((p) => p.best)!;
+---
+<Base title={title} description={desc}
+  crumbs={[{ name: 'Databases', href: '/food-importers/' }, { name: 'Complete database', href: '/food-importers/complete-database/' }]}
+  schema={[webPageSchema(title, desc, '/food-importers/complete-database/'), faqSchema(faqs)]}>
+  <section class="hero" style="padding-top:36px">
+    <div class="wrap">
+      <span class="eyebrow">Best value</span>
+      <h1>The complete food importers database</h1>
+      <p class="lead">Every food category in one subscription: {STATS.companies} importers, distributors and wholesalers in {STATS.countries} countries, with the purchasing contacts you need to start selling.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href={LINKS.complete} rel="sponsored nofollow noopener" target="_blank">Get the complete database →</a>
+        <a class="btn btn-ghost" href="/pricing/">Compare plans</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>{STATS.companies}</b><span>companies</span></div>
+        <div class="stat"><b>{STATS.contacts}</b><span>contacts</span></div>
+        <div class="stat"><b>{STATS.countries}</b><span>countries</span></div>
+        <div class="stat"><b>{plan.price}</b><span>per {plan.period}</span></div>
+      </div>
+      <p class="disclosure">Figures as listed by BestFoodImporters (Dec 2026). We may earn a commission from purchases via our links.</p>
+    </div>
+  </section>
+  <div class="wrap narrow prose">
+    <h2>One database, all 19 food categories</h2>
+    <p>The complete package gives you access to every category database at once. It is the most flexible option for companies with a broad range, traders, brokers, export consultants and trade promotion bodies.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Category</th><th>Buyers</th></tr></thead>
+        <tbody>{CATEGORIES.map((c) => <tr><td><a href={`/food-importers/${c.slug}/`}>{c.name}</a></td><td>{plus(c.count)}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <h2>Who should choose the complete database?</h2>
+    <ul class="check">
+      <li>Producers with products in several categories (e.g. snacks, spices and sauces)</li>
+      <li>Traders and brokers who source buyers for many suppliers</li>
+      <li>Export consultants and trade agencies running programmes for clients</li>
+      <li>Companies targeting generalist distributors and supermarket importers</li>
+    </ul>
+    <h2>Top markets to explore</h2>
+    <ul class="tags">{COUNTRIES.map((k) => <li style="background:none;padding:0"><a href={`/countries/${k.slug}/`}>{k.name}</a></li>)}</ul>
+    <FAQ items={faqs} />
+  </div>
+  <div class="wrap"><CTA /></div>
+</Base>

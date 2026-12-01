@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { LINKS, PLANS, PROMO } from '../data/site';
+import { CATEGORIES } from '../data/categories';
+import { faqSchema, webPageSchema } from '../lib/schema';
+const title = 'Food Importers Database Pricing 2026: Plans, Credits & Costs';
+const desc = 'How much does a food importers database cost? BestFoodImporters plans explained: single category €449, complete database €899 (6 months), credits, renewals and how to choose.';
+const faqs = [
+  { q: 'How much is the BestFoodImporters single category plan?', a: 'It was listed at €449 for 6 months of access in December 2026, with 3,000–7,000 credits and access to one of the 19 food categories.' },
+  { q: 'How much is the complete database?', a: 'The Complete Database plan was listed at €899 for 6 months, with 7,000–15,000 credits and access to all 19 categories and 45,000+ companies.' },
+  { q: 'What are credits used for?', a: 'Credits are used to reveal contact details (such as emails) and to export data. Browsing company profiles is part of the subscription.' },
+  { q: 'Is it a recurring subscription?', a: 'Plans are subscriptions. Renewal price, date and cancellation conditions are displayed at checkout before payment.' },
+  { q: 'Are there discounts?', a: 'BestFoodImporters runs periodic promotions (for example bonus months during Black Friday). When we have an exclusive coupon, it is shown on this site.' },
+];
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Pricing', href: '/pricing/' }]}
+  schema={[webPageSchema(title, desc, '/pricing/'), faqSchema(faqs)]}>
+  <div class="wrap narrow" style="margin-top:28px">
+    <h1>Food importers database pricing</h1>
+    <p class="lead muted">What you pay for BestFoodImporters, what is included and how to choose the right plan.</p>
+    <p class="disclosure">Prices as listed on bestfoodimporters.com in December 2026; always check the official page for current prices, taxes and offers. Affiliate links.</p>
+    {PROMO.enabled && <p class="card"><strong>Exclusive coupon:</strong> {PROMO.percent}% off with code <strong>{PROMO.code}</strong> until {PROMO.until}.</p>}
+  </div>
+  <div class="wrap">
+    <div class="grid grid-2" style="max-width:860px;margin:24px auto">
+      {PLANS.map((p) => (
+        <div class={`plan ${p.best ? 'best' : ''}`}>
+          {p.best && <span class="badge">Recommended</span>}
+          <h2 style="margin-top:0;font-size:1.4rem">{p.name}</h2>
+          <div class="price">{p.price} <small>/ {p.period}</small></div>
+          <ul class="check" style="margin-top:14px">
+            <li>{p.scope}</li>
+            <li>{p.credits}</li>
+            <li>Purchasing contacts (emails, phones, LinkedIn)</li>
+            <li>Company financials and headcount</li>
+            <li>Product and brand search</li>
+            <li>Cold-email and trade fair templates</li>
+            <li>Daily new importers</li>
+          </ul>
+          <a class={`btn ${p.best ? 'btn-primary' : 'btn-ghost'}`} href={p.best ? LINKS.complete : LINKS.pricing} rel="sponsored nofollow noopener" target="_blank">{p.best ? 'Get complete access' : 'Choose a category'}</a>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="wrap narrow prose">
+    <h2>How to choose</h2>
+    <ul>
+      <li><strong>One product type</strong> (e.g. only olive oil or only spices): the single category plan is usually enough.</li>
+      <li><strong>Several product types, trader or broker:</strong> the complete database is better value: all 19 categories cost twice the price of one.</li>
+      <li><strong>Large outreach campaigns:</strong> check the credit range, since contact reveals and exports consume credits.</li>
+    </ul>
+    <h2>Is it worth the cost?</h2>
+    <p>A single new distributor can generate repeat orders worth many times the subscription. The return depends on your preparation: a clear offer, export-ready pricing, samples and disciplined follow-up. Use the free preview to check coverage for your product and target countries before buying.</p>
+    <h2>Price per category</h2>
+    <p>The single category plan applies to any of these databases: {CATEGORIES.map((c, i) => <>{i > 0 && ', '}<a href={`/food-importers/${c.slug}/`}>{c.name}</a></>)}.</p>
+    <FAQ items={faqs} title="Pricing FAQ" />
+  </div>
+  <div class="wrap"><CTA /></div>
+</Base>
