@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+import { PRODUCTS } from '../../data/products';
+import { CATEGORIES } from '../../data/categories';
+import { itemListSchema, webPageSchema } from '../../lib/schema';
+const title = 'Food Importers by Product: Dates, Nuts, Olive Oil, Coffee & More';
+const desc = 'Find importers and buyers for 25 food products: dates, almonds, cashews, pistachios, olive oil, honey, coffee, tea, rice, spices, seafood and more.';
+const groups = CATEGORIES.map((c) => ({ c, items: PRODUCTS.filter((p) => p.cat === c.slug) })).filter((g) => g.items.length);
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Importers by product', href: '/importers/' }]}
+  schema={[webPageSchema(title, desc, '/importers/', 'CollectionPage'), itemListSchema('Food importers by product', PRODUCTS.map((p) => ({ name: `${p.kw ?? p.name} importers`, href: `/importers/${p.slug}/` })))]}>
+  <div class="wrap">
+    <h1 style="margin-top:28px">Food importers by product</h1>
+    <p class="lead muted" style="max-width:760px">Specific guides for exporters of a given product: who imports it, which countries buy the most, what buyers check and how to reach them.</p>
+    {groups.map(({ c, items }) => (
+      <section>
+        <h2>{c.name}</h2>
+        <div class="grid grid-3">
+          {items.map((p) => <a class="card" href={`/importers/${p.slug}/`}><h3>{p.kw ?? p.name} importers</h3><p>{p.summary}</p></a>)}
+        </div>
+      </section>
+    ))}
+    <CTA />
+  </div>
+</Base>

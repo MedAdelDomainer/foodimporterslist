@@ -7,6 +7,8 @@ import { COUNTRIES } from '../../data/countries';
 import { aff, LINKS, PLANS } from '../../data/site';
 import { faqSchema, webPageSchema } from '../../lib/schema';
 import { getCollection } from 'astro:content';
+import { PRODUCTS } from '../../data/products';
+import { COMBOS } from '../../data/combos';
 
 export function getStaticPaths() {
   return CATEGORIES.map((c) => ({ params: { slug: c.slug }, props: { c } }));
@@ -14,11 +16,13 @@ export function getStaticPaths() {
 const { c } = Astro.props as { c: Category };
 const link = aff(c.bfi);
 const title = `${c.name} Importers Database: ${plus(c.count)} Buyers`;
-const desc = `Find ${c.name.toLowerCase()} importers, distributors and wholesalers worldwide: ${plus(c.count)} companies, key import markets, buyer types, certifications and export tips.`;
+const desc = `Find ${c.name.toLowerCase()} importers and distributors worldwide: ${plus(c.count)} buyers, key markets, buyer types and export tips.`;
 const countries = COUNTRIES.filter((k) => k.strong.includes(c.slug));
 const idx = CATEGORIES.indexOf(c);
 const related = [1, 2, 3, 4].map((n) => CATEGORIES[(idx + n) % CATEGORIES.length]);
 const posts = (await getCollection('blog')).filter((p) => p.data.related?.includes(c.slug)).slice(0, 3);
+const prods = PRODUCTS.filter((p) => p.cat === c.slug);
+const combos = COMBOS.filter((x) => x.cat === c.slug).map((x) => COUNTRIES.find((k) => k.slug === x.country)!);
 const guides = posts.length ? posts : (await getCollection('blog')).slice(0, 3);
 ---
 <Base title={title} description={desc}
@@ -61,6 +65,19 @@ const guides = posts.length ? posts : (await getCollection('blog')).slice(0, 3);
         const k = COUNTRIES.find((x) => x.name === m);
         return <li style={k ? 'background:none;padding:0' : ''}>{k ? <a href={`/countries/${k.slug}/`}>{m}</a> : m}</li>;
       })}</ul>
+
+      {combos.length > 0 && (
+        <>
+          <h2>{c.name} importers by country</h2>
+          <ul class="tags">{combos.map((k) => <li style="background:none;padding:0"><a href={`/food-importers/${c.slug}/${k.slug}/`}>{c.name} importers in {k.name}</a></li>)}</ul>
+        </>
+      )}
+      {prods.length > 0 && (
+        <>
+          <h2>Importers by product</h2>
+          <ul class="tags">{prods.map((p) => <li style="background:none;padding:0"><a href={`/importers/${p.slug}/`}>{p.kw ?? p.name} importers</a></li>)}</ul>
+        </>
+      )}
 
       <h2>Trade data and requirements</h2>
       <div class="table-wrap">

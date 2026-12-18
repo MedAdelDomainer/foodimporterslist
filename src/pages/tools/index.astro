@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+import { webPageSchema } from '../../lib/schema';
+const title = 'Free Tools for Food Exporters';
+const desc = 'Free tools and resources for food exporters: export price calculator, email templates, 2027 food trade fair calendar and Incoterms guide.';
+const tools = [
+  { h: '/tools/export-price-calculator/', t: 'Export price calculator', d: 'From EXW to shelf price: test duties, freight and margins.' },
+  { h: '/tools/food-export-email-templates/', t: 'Email templates', d: 'Six copy-ready emails to contact importers and follow up.' },
+  { h: '/food-trade-fairs-2027/', t: 'Food trade fairs 2027', d: 'Dates and focus of the key international food fairs.' },
+  { h: '/blog/incoterms-for-food-exporters/', t: 'Incoterms for food exporters', d: 'EXW, FOB, CIF, DAP… which term to quote and why.' },
+];
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Tools', href: '/tools/' }]} schema={[webPageSchema(title, desc, '/tools/', 'CollectionPage')]}>
+  <div class="wrap">
+    <h1 style="margin-top:28px">Free tools for food exporters</h1>
+    <p class="lead muted">Practical resources to price, prospect and meet buyers.</p>
+    <div class="grid grid-2">{tools.map((x) => <a class="card" href={x.h}><h3>{x.t}</h3><p>{x.d}</p></a>)}</div>
+    <CTA />
+  </div>
+</Base>

@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import { faqSchema, webPageSchema } from '../../lib/schema';
+const title = 'Food Export Price Calculator: From EXW to Shelf Price';
+const desc = 'Free calculator for food exporters: estimate CIF, landed cost and retail shelf price in the destination market from your EXW price, freight, duties and trade margins.';
+const faqs = [
+  { q: 'What is an export price structure?', a: 'It is the chain of costs and margins between your factory price and the consumer shelf price abroad: packaging, transport, insurance, duties, importer, distributor and retail margins, and taxes.' },
+  { q: 'Why is my shelf price so high abroad?', a: 'Each intermediary applies its margin on top of the previous price, so percentages compound. A 30% importer margin, 20% distributor margin and 35% retail margin can more than double your landed cost.' },
+  { q: 'Which margins should I use?', a: 'Margins vary widely by product and country. Ask your importer for typical figures, and use this calculator to test scenarios.' },
+];
+const schemaApp = {
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Food Export Price Calculator',
+  applicationCategory: 'BusinessApplication', operatingSystem: 'Any', url: 'https://foodimporterslist.com/tools/export-price-calculator/',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Tools', href: '/tools/' }, { name: 'Export price calculator', href: '/tools/export-price-calculator/' }]}
+  schema={[webPageSchema(title, desc, '/tools/export-price-calculator/'), schemaApp, faqSchema(faqs)]}>
+  <div class="wrap narrow" style="margin-top:28px">
+    <h1>Food export price calculator</h1>
+    <p class="lead muted">Estimate your landed cost and the final shelf price of your product in the destination market. All figures per unit, in the currency of your choice.</p>
+  </div>
+  <div class="wrap" style="max-width:980px">
+    <div class="grid grid-2" style="align-items:start">
+      <form class="card contact" id="calc" style="max-width:none" onsubmit="return false">
+        <div><label>EXW price per unit</label><input type="number" step="0.01" id="exw" value="2.00" /></div>
+        <div><label>Export packaging & handling per unit</label><input type="number" step="0.01" id="pack" value="0.05" /></div>
+        <div><label>Freight to destination port per unit</label><input type="number" step="0.01" id="freight" value="0.15" /></div>
+        <div><label>Insurance (% of value)</label><input type="number" step="0.1" id="ins" value="0.5" /></div>
+        <div><label>Import duty (% of CIF)</label><input type="number" step="0.1" id="duty" value="8" /></div>
+        <div><label>Port, clearance & inland costs per unit</label><input type="number" step="0.01" id="clear" value="0.10" /></div>
+        <div><label>Importer margin (%)</label><input type="number" step="0.5" id="mi" value="25" /></div>
+        <div><label>Distributor / wholesaler margin (%)</label><input type="number" step="0.5" id="md" value="15" /></div>
+        <div><label>Retail margin (%)</label><input type="number" step="0.5" id="mr" value="35" /></div>
+        <div><label>VAT / sales tax (%)</label><input type="number" step="0.5" id="vat" value="7" /></div>
+      </form>
+      <div class="card" style="position:sticky;top:86px">
+        <h2 style="margin-top:0;font-size:1.3rem">Result per unit</h2>
+        <div class="table-wrap"><table id="out"><tbody></tbody></table></div>
+        <p class="small muted">Margins are calculated on cost (mark-up). Duties are applied to the CIF value, as in most countries. This is an estimate, not a quote.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap narrow prose">
+    <h2>How to use the results</h2>
+    <p>Compare the estimated shelf price with competing products in the target market. If you are too expensive, consider larger pack sizes, private label, a different channel (food service often has fewer intermediaries) or a market with lower duties.</p>
+    <p>Learn more about delivery terms in our <a href="/blog/incoterms-for-food-exporters/">Incoterms guide for food exporters</a>, then find buyers in the <a href="/food-importers/">category databases</a>.</p>
+    <FAQ items={faqs} />
+  </div>
+  <div class="wrap"><CTA /></div>
+  <script is:inline>
+    (function () {
+      var ids = ['exw','pack','freight','ins','duty','clear','mi','md','mr','vat'];
+      function v(id) { var x = parseFloat(document.getElementById(id).value); return isNaN(x) ? 0 : x; }
+      function f(x) { return x.toFixed(2); }
+      function run() {
+        var fob = v('exw') + v('pack');
+        var cfr = fob + v('freight');
+        var cif = cfr + cfr * v('ins') / 100;
+        var duty = cif * v('duty') / 100;
+        var landed = cif + duty + v('clear');
+        var imp = landed * (1 + v('mi') / 100);
+        var dist = imp * (1 + v('md') / 100);
+        var ret = dist * (1 + v('mr') / 100);
+        var shelf = ret * (1 + v('vat') / 100);
+        var rows = [['FOB (approx.)', fob], ['CIF', cif], ['Import duty', duty], ['Landed cost', landed], ['Importer selling price', imp], ['Distributor selling price', dist], ['Retail price excl. tax', ret], ['Shelf price incl. tax', shelf]];
+        var html = rows.map(function (r, i) { return '<tr><th>' + r[0] + '</th><td' + (i === rows.length - 1 ? ' style="font-weight:800;color:var(--green)"' : '') + '>' + f(r[1]) + '</td></tr>'; }).join('');
+        html += '<tr><th>Shelf price ÷ EXW</th><td>× ' + (v('exw') ? (shelf / v('exw')).toFixed(1) : '–') + '</td></tr>';
+        document.querySelector('#out tbody').innerHTML = html;
+      }
+      ids.forEach(function (id) { document.getElementById(id).addEventListener('input', run); });
+      run();
+    })();
+  </script>
+</Base>

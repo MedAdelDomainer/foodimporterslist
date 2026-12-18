@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { webPageSchema } from '../lib/schema';
+const title = 'Editorial Policy and Methodology';
+const desc = 'How Food Importers List researches, writes, verifies and updates its guides for food exporters, and how affiliate links are handled.';
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Editorial policy', href: '/editorial-policy/' }]} schema={[webPageSchema(title, desc, '/editorial-policy/')]}>
+  <div class="wrap narrow prose" style="margin-top:28px">
+    <h1>Editorial policy</h1>
+    <p>Food Importers List is written by an editorial team with experience in international food trade, export prospecting and B2B lead generation, including hands-on use of food importer databases.</p>
+    <h2>How we research</h2>
+    <ul>
+      <li><strong>Database figures</strong> (company counts, prices, features) come from the publishers' official pages and are dated on each page.</li>
+      <li><strong>Regulatory overviews</strong> are based on the websites of competent authorities (FDA, SFDA, GACC, EU, etc.). They are general information, not legal advice.</li>
+      <li><strong>Trade fair dates</strong> come from organisers' announcements and are re-checked before each update.</li>
+      <li><strong>Market information</strong> (import markets, origins, specifications) reflects widely documented trade patterns and is reviewed regularly.</li>
+    </ul>
+    <h2>Independence</h2>
+    <p>We recommend tools we consider useful for exporters. Some links are affiliate links (see our <a href="/affiliate-disclosure/">disclosure</a>). Commissions never determine the facts we publish, and we point out limitations as well as strengths.</p>
+    <h2>Updates and corrections</h2>
+    <p>Pages show their last update date. If you spot an error or outdated information, please <a href="/contact/">contact us</a>: we correct verified errors promptly.</p>
+  </div>
+</Base>

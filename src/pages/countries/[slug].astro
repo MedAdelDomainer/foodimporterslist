@@ -6,14 +6,18 @@ import { COUNTRIES, type Country } from '../../data/countries';
 import { CATEGORIES, plus } from '../../data/categories';
 import { LINKS, aff } from '../../data/site';
 import { faqSchema, webPageSchema } from '../../lib/schema';
+import { COMBOS } from '../../data/combos';
+import { PRODUCTS } from '../../data/products';
 
 export function getStaticPaths() {
   return COUNTRIES.map((k) => ({ params: { slug: k.slug }, props: { k } }));
 }
 const { k } = Astro.props as { k: Country };
-const title = `Food Importers in ${k.name}: Distributors, Rules & Trade Fairs`;
-const desc = `How to find food importers and distributors in ${k.name}: market overview, import rules (${k.authority.split(' (')[0]}), trade fairs, import hubs and the categories in highest demand.`;
+const title = `Food Importers in ${k.name}: Rules, Fairs & Distributors`;
+const desc = `Find food importers and distributors in ${k.name}: market overview, import rules, trade fairs, import hubs and the food categories in highest demand.`;
 const strong = k.strong.map((s) => CATEGORIES.find((c) => c.slug === s)!).filter(Boolean);
+const combos = COMBOS.filter((x) => x.country === k.slug).map((x) => CATEGORIES.find((c) => c.slug === x.cat)!);
+const prods = PRODUCTS.filter((p) => p.markets.includes(k.name));
 const others = COUNTRIES.filter((x) => x.slug !== k.slug && x.region === k.region).slice(0, 5);
 ---
 <Base title={title} description={desc}
@@ -42,6 +46,20 @@ const others = COUNTRIES.filter((x) => x.slug !== k.slug && x.region === k.regio
           <a class="card" href={`/food-importers/${c.slug}/`}><h3>{c.name}</h3><p>{plus(c.count)} buyers worldwide in this database</p></a>
         ))}
       </div>
+
+      {combos.length > 0 && (
+        <>
+          <h2>Detailed guides for {k.name}</h2>
+          <ul class="tags">{combos.map((c) => <li style="background:none;padding:0"><a href={`/food-importers/${c.slug}/${k.slug}/`}>{c.name} importers in {k.name}</a></li>)}</ul>
+        </>
+      )}
+      {prods.length > 0 && (
+        <>
+          <h2>Products {k.name} imports</h2>
+          <p>{k.name} is among the leading import markets for:</p>
+          <ul class="tags">{prods.map((p) => <li style="background:none;padding:0"><a href={`/importers/${p.slug}/`}>{p.name}</a></li>)}</ul>
+        </>
+      )}
 
       <h2>Import rules and authority</h2>
       <p><strong>Competent authority:</strong> {k.authority}.</p>

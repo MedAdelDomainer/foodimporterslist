@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { FAIRS } from '../data/fairs';
+import { CATEGORIES } from '../data/categories';
+import { COUNTRIES } from '../data/countries';
+import { faqSchema, articleSchema } from '../lib/schema';
+import { SITE } from '../data/site';
+const title = 'Food Trade Fairs 2027: Calendar of Key International Food Shows';
+const desc = 'Calendar of the main international food trade fairs in 2027: Gulfood, Anuga, BIOFACH, Fruit Logistica, Seafood Expo Global, SIAL China, Summer Fancy Food Show and more.';
+const d = (s: string) => new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const faqs = [
+  { q: 'What is the biggest food trade fair in 2027?', a: 'Gulfood in Dubai (15–19 March 2027) and Anuga in Cologne (9–13 October 2027) are among the largest international food fairs of the year.' },
+  { q: 'Is SIAL Paris held in 2027?', a: 'No. SIAL Paris is held every two years in even years; the last edition took place in October 2026.' },
+  { q: 'How should I prepare for a food trade fair?', a: 'Book meetings in advance: build a list of importers in your category and target countries, contact them 6–8 weeks before the fair and propose a time slot at your stand.' },
+];
+const events = FAIRS.map((f) => ({
+  '@context': 'https://schema.org', '@type': 'BusinessEvent', name: `${f.name} 2027`, startDate: f.start, endDate: f.end,
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
+  location: { '@type': 'Place', name: f.city, address: { '@type': 'PostalAddress', addressLocality: f.city, addressCountry: f.country } },
+  description: f.focus, url: f.url,
+}));
+---
+<Base title={title} description={desc} type="article" published="2026-12-18" modified={SITE.updated}
+  crumbs={[{ name: 'Food trade fairs 2027', href: '/food-trade-fairs-2027/' }]}
+  schema={[articleSchema({ title, description: desc, path: '/food-trade-fairs-2027/', published: '2026-12-18', modified: SITE.updated }), faqSchema(faqs), ...events]}>
+  <div class="wrap narrow prose" style="margin-top:28px">
+    <h1>Food trade fairs 2027</h1>
+    <p class="meta-line">Dates as announced by organisers, checked December 2026. Always confirm on the official website before travelling.</p>
+    <p>Trade fairs are where importers and exporters meet face to face. The most productive visits are prepared weeks in advance: build a list of target buyers, contact them and book meetings before the show.</p>
+  </div>
+  <div class="wrap">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Dates 2027</th><th>Fair</th><th>City</th><th>Focus</th></tr></thead>
+        <tbody>
+          {FAIRS.map((f) => {
+            const k = COUNTRIES.find((x) => x.name === f.country);
+            return (
+              <tr>
+                <td style="white-space:nowrap">{d(f.start)} – {d(f.end)}</td>
+                <td><a href={f.url} target="_blank" rel="noopener"><strong>{f.name}</strong></a></td>
+                <td>{f.city}, {k ? <a href={`/countries/${k.slug}/`}>{f.country}</a> : f.country}</td>
+                <td>{f.focus}{f.cats.length > 0 && <> · {f.cats.map((s, i) => { const c = CATEGORIES.find((x) => x.slug === s)!; return <>{i > 0 && ', '}<a href={`/food-importers/${c.slug}/`}>{c.name}</a></>; })}</>}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="wrap narrow prose">
+    <h2>How to get meetings before the fair</h2>
+    <ol>
+      <li>Six to eight weeks before: list importers in your category and target countries using a <a href="/food-importers/">food importers database</a>.</li>
+      <li>Send a short meeting request (see our <a href="/tools/food-export-email-templates/">template #5</a>).</li>
+      <li>Follow up one week before the fair with your stand number.</li>
+      <li>After the fair, send samples and prices within 72 hours.</li>
+    </ol>
+    <h2>Fairs not held in 2027</h2>
+    <p>SIAL Paris and Interzoo are held in even years, and Alimentaria Barcelona has a multi-year cycle. Check official sites for their next editions.</p>
+    <FAQ items={faqs} />
+  </div>
+  <div class="wrap"><CTA title="Book meetings before your next fair" text="Find importers in your category and target countries, then contact them before the show." /></div>
+</Base>

@@ -1,0 +1,104 @@
+---
+import Base from '../../../layouts/Base.astro';
+import FAQ from '../../../components/FAQ.astro';
+import CTA from '../../../components/CTA.astro';
+import { COMBOS } from '../../../data/combos';
+import { CATEGORIES, plus, type Category } from '../../../data/categories';
+import { COUNTRIES, type Country } from '../../../data/countries';
+import { PRODUCTS } from '../../../data/products';
+import { FAIRS } from '../../../data/fairs';
+import { aff } from '../../../data/site';
+import { faqSchema, webPageSchema } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return COMBOS.map((x) => {
+    const c = CATEGORIES.find((y) => y.slug === x.cat)!;
+    const k = COUNTRIES.find((y) => y.slug === x.country)!;
+    return { params: { slug: c.slug, country: k.slug }, props: { c, k, note: x.note, buyers: x.buyers } };
+  });
+}
+const { c, k, note, buyers } = Astro.props as { c: Category; k: Country; note: string; buyers: string };
+const link = aff(c.bfi);
+const short = c.name.split(',')[0].split(' & ')[0];
+const title = `${c.name} Importers in ${k.name}`;
+const desc = `${c.name} importers and distributors in ${k.name}: who buys, import rules, trade fairs and tips to reach purchasing managers.`;
+const path = `/food-importers/${c.slug}/${k.slug}/`;
+const fairs = [...new Set([...k.fairs, ...c.fairs])].slice(0, 6);
+const fairs27 = FAIRS.filter((f) => f.country === k.name || f.cats.includes(c.slug));
+const products = PRODUCTS.filter((p) => p.cat === c.slug && p.markets.includes(k.name));
+const siblings = COMBOS.filter((x) => x.country === k.slug && x.cat !== c.slug);
+const otherCountries = COMBOS.filter((x) => x.cat === c.slug && x.country !== k.slug);
+const faqs = [
+  { q: `How do I find ${c.name.toLowerCase()} importers in ${k.name}?`, a: `Filter a food importers database by the ${c.name} category and ${k.name}, review company profiles and contact purchasing managers. Combine this with a visit to ${k.fairs[0]}.` },
+  { q: `Who regulates food imports in ${k.name}?`, a: `${k.authority}.` },
+  { q: `What do ${k.name} buyers expect from ${short.toLowerCase()} suppliers?`, a: `${k.tips[0]} ${c.tips[0]}` },
+];
+---
+<Base title={title} description={desc}
+  crumbs={[{ name: 'Databases', href: '/food-importers/' }, { name: c.name, href: `/food-importers/${c.slug}/` }, { name: k.name, href: path }]}
+  schema={[webPageSchema(title, desc, path), faqSchema(faqs)]}>
+  <section class="hero" style="padding-top:36px">
+    <div class="wrap">
+      <span class="eyebrow">{c.name} · {k.name}</span>
+      <h1>{c.name} importers in {k.name}</h1>
+      <p class="lead">{note}</p>
+      <div class="btns">
+        <a class="btn btn-primary" href={link} rel="sponsored nofollow noopener" target="_blank" data-aff={`combo-${c.slug}-${k.slug}`}>Find {short.toLowerCase()} buyers in {k.name} →</a>
+      </div>
+      <p class="disclosure">Market overview, not legal advice. We may earn a commission from purchases via our links.</p>
+    </div>
+  </section>
+  <div class="wrap layout-2">
+    <article class="prose">
+      <h2>Who buys {c.name.toLowerCase()} in {k.name}?</h2>
+      <p>The main buyer groups are {buyers}. Worldwide, the {c.name} database lists {plus(c.count)} companies, and you can filter them by country to focus on {k.name}.</p>
+      <ul class="check">{c.buyers.map((b) => <li>{b}</li>)}</ul>
+
+      <h2>Import requirements in {k.name}</h2>
+      <p><strong>Competent authority:</strong> {k.authority}.</p>
+      <ul>{k.rules.map((r) => <li>{r}</li>)}</ul>
+      <p>For {c.name.toLowerCase()}, buyers also commonly ask for: {c.certs.join(', ')}. Customs classification: {c.hs}.</p>
+
+      {products.length > 0 && (
+        <>
+          <h2>Products in demand</h2>
+          <p>{k.name} is a key import market for:</p>
+          <ul class="tags">{products.map((p) => <li style="background:none;padding:0"><a href={`/importers/${p.slug}/`}>{p.name}</a></li>)}</ul>
+        </>
+      )}
+
+      <h2>Where to meet buyers</h2>
+      <ul>{fairs.map((f) => <li>{f}</li>)}</ul>
+      {fairs27.length > 0 && <p class="small muted">2027 dates: {fairs27.map((f, i) => <>{i > 0 && ' · '}{f.name} ({new Date(f.start).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}–{new Date(f.end).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })})</>)}. See the <a href="/food-trade-fairs-2027/">full 2027 calendar</a>.</p>}
+
+      <h2>Main import hubs</h2>
+      <ul class="tags">{k.hubs.map((h) => <li>{h}</li>)}</ul>
+
+      <h2>Export tips</h2>
+      <ol>{[...k.tips.slice(0, 2), ...c.tips.slice(0, 2)].map((t) => <li>{t}</li>)}</ol>
+
+      <FAQ items={faqs} />
+    </article>
+    <aside>
+      <div class="side-cta">
+        <h3 style="margin-top:0">{k.name} · {short}</h3>
+        <p class="small muted">Filter the {c.name} database by {k.name} and reach purchasing managers.</p>
+        <a class="btn btn-primary btn-sm" href={link} rel="sponsored nofollow noopener" target="_blank" data-aff={`combo-side-${c.slug}-${k.slug}`}>Open the database</a>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>More in {k.name}</h3>
+        <ul style="padding-left:1.1em;margin:0">
+          <li><a href={`/countries/${k.slug}/`}>Food importers in {k.name}</a></li>
+          {siblings.map((s) => { const sc = CATEGORIES.find((y) => y.slug === s.cat)!; return <li><a href={`/food-importers/${sc.slug}/${k.slug}/`}>{sc.name} importers in {k.name}</a></li>; })}
+        </ul>
+      </div>
+      {otherCountries.length > 0 && (
+        <div class="card" style="margin-top:16px">
+          <h3>{short} importers elsewhere</h3>
+          <ul style="padding-left:1.1em;margin:0">{otherCountries.map((o) => { const ok = COUNTRIES.find((y) => y.slug === o.country)!; return <li><a href={`/food-importers/${c.slug}/${ok.slug}/`}>{c.name} importers in {ok.name}</a></li>; })}</ul>
+        </div>
+      )}
+    </aside>
+  </div>
+  <div class="wrap"><CTA title={`Sell ${short.toLowerCase()} in ${k.name}`} text={`Access ${c.name.toLowerCase()} importers and distributors in ${k.name} and 214 other countries.`} href={link} label="Get access" /></div>
+</Base>

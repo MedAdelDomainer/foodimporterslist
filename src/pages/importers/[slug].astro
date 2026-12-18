@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import { PRODUCTS, type Product } from '../../data/products';
+import { CATEGORIES, plus } from '../../data/categories';
+import { COUNTRIES } from '../../data/countries';
+import { aff, LINKS } from '../../data/site';
+import { faqSchema, webPageSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Product };
+const c = CATEGORIES.find((x) => x.slug === p.cat)!;
+const link = aff(c.bfi);
+const lower = p.name.toLowerCase();
+const kw = p.kw ?? p.name;
+const kwl = kw.toLowerCase();
+const title = `${kw} Importers & Buyers: Find Distributors Worldwide`;
+const desc = `Find ${kwl} importers and distributors: top importing countries, main origins, buyer specifications and how to reach purchasing managers.`;
+const faqs = [
+  { q: `Which countries import the most ${lower}?`, a: `Leading import markets for ${lower} include ${p.markets.slice(0, 5).join(', ')}, among others.` },
+  { q: `What is the HS code for ${lower}?`, a: `${p.hs}. Always confirm the exact tariff line with your customs broker for the destination country.` },
+  { q: `What do ${lower} buyers ask for?`, a: `Typical buyer requirements include: ${p.specs.join('; ').toLowerCase()}.` },
+  { q: `How can I find ${kwl} importers?`, a: `Use a specialised food importers database: search for "${lower}" in the ${c.name} category, filter by country and contact the purchasing managers of companies that already handle similar products.` },
+];
+const related = PRODUCTS.filter((x) => x.cat === p.cat && x.slug !== p.slug).slice(0, 5);
+const marketLinks = p.markets.map((m) => ({ m, k: COUNTRIES.find((x) => x.name === m) }));
+---
+<Base title={title} description={desc}
+  crumbs={[{ name: 'Importers by product', href: '/importers/' }, { name: `${p.kw ?? p.name} importers`, href: `/importers/${p.slug}/` }]}
+  schema={[webPageSchema(title, desc, `/importers/${p.slug}/`), faqSchema(faqs)]}>
+  <section class="hero" style="padding-top:36px">
+    <div class="wrap">
+      <span class="eyebrow">Importers by product</span>
+      <h1>{p.kw ?? p.name} importers &amp; buyers</h1>
+      <p class="lead">{p.summary} Find the right buyers by country and contact their purchasing managers directly.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href={link} rel="sponsored nofollow noopener" target="_blank" data-aff={`product-${p.slug}`}>Find {kwl} importers →</a>
+        <a class="btn btn-ghost" href={`/food-importers/${c.slug}/`}>{c.name} database</a>
+      </div>
+      <p class="disclosure">Market information is a general overview. We may earn a commission from purchases via our links.</p>
+    </div>
+  </section>
+  <div class="wrap layout-2">
+    <article class="prose">
+      <h2>The {lower} import market</h2>
+      <p>{p.intro}</p>
+      <h2>Product forms traded</h2>
+      <ul class="check">{p.forms.map((f) => <li>{f}</li>)}</ul>
+      <h2>Top import markets for {lower}</h2>
+      <ul class="tags">{marketLinks.map(({ m, k }) => <li style={k ? 'background:none;padding:0' : ''}>{k ? <a href={`/countries/${k.slug}/`}>{m}</a> : m}</li>)}</ul>
+      <h2>Main supplying origins</h2>
+      <p>Exporters compete with suppliers from {p.origins.join(', ')}. Knowing your competitors' origins helps you position price, quality and seasonality.</p>
+      <h2>What {lower} buyers check</h2>
+      <div class="table-wrap"><table><tbody>
+        <tr><th>Customs code</th><td>{p.hs}</td></tr>
+        <tr><th>Key specifications</th><td>{p.specs.join(' · ')}</td></tr>
+        <tr><th>Common certifications</th><td>{c.certs.join(' · ')}</td></tr>
+        <tr><th>Trade fairs</th><td>{c.fairs.join(' · ')}</td></tr>
+      </tbody></table></div>
+      <h2>Tip for {lower} exporters</h2>
+      <blockquote>{p.tip}</blockquote>
+      <h2>How to find {kwl} importers</h2>
+      <ol>
+        <li>Open the <a href={`/food-importers/${c.slug}/`}>{c.name} importers database</a> and search for "{lower}".</li>
+        <li>Filter by your priority countries ({p.markets.slice(0, 3).join(', ')}…).</li>
+        <li>Check each company's profile: products, brands and size.</li>
+        <li>Contact purchasing managers with a short offer including your specs (see our <a href="/tools/food-export-email-templates/">email templates</a>).</li>
+        <li>Calculate your landed price with our <a href="/tools/export-price-calculator/">export price calculator</a>.</li>
+      </ol>
+      <FAQ items={faqs} title={`${kw} importers: FAQ`} />
+    </article>
+    <aside>
+      <div class="side-cta">
+        <h3 style="margin-top:0">{p.name} buyers</h3>
+        <p class="small muted">Part of the {c.name} database: {plus(c.count)} importers and distributors.</p>
+        <a class="btn btn-primary btn-sm" href={link} rel="sponsored nofollow noopener" target="_blank" data-aff={`product-side-${p.slug}`}>Search the database</a>
+      </div>
+      {related.length > 0 && (
+        <div class="card" style="margin-top:16px">
+          <h3>Related products</h3>
+          <ul style="padding-left:1.1em;margin:0">{related.map((r) => <li><a href={`/importers/${r.slug}/`}>{r.kw ?? r.name} importers</a></li>)}</ul>
+        </div>
+      )}
+      <div class="card" style="margin-top:16px">
+        <h3>Useful tools</h3>
+        <ul style="padding-left:1.1em;margin:0">
+          <li><a href="/tools/export-price-calculator/">Export price calculator</a></li>
+          <li><a href="/food-trade-fairs-2027/">Food trade fairs 2027</a></li>
+          <li><a href="/blog/incoterms-for-food-exporters/">Incoterms for food exporters</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <div class="wrap"><CTA title={`Contact ${lower} buyers now`} text={`Search ${plus(c.count)} ${c.name.toLowerCase()} importers and distributors by country, with purchasing contacts.`} href={link} label="Get access" /></div>
+</Base>

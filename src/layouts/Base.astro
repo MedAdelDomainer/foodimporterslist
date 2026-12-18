@@ -65,6 +65,9 @@ const fullTitle = path === "/" || title.length > 45 ? title : `${title} | ${SITE
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/logo.png" />
   <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Food Importers List guides" href="/rss.xml" />
+  {SITE.ga4 && <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4}`}></script>}
+  {SITE.ga4 && <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${SITE.ga4}");`} />}
   <meta property="og:type" content={type} />
   <meta property="og:site_name" content={SITE.domain} />
   <meta property="og:title" content={fullTitle} />
@@ -142,7 +145,15 @@ const fullTitle = path === "/" || title.length > 45 ? title : `${title} | ${SITE
             <li><a href="/countries/united-kingdom/">United Kingdom</a></li>
             <li><a href="/countries/united-arab-emirates/">UAE</a></li>
             <li><a href="/countries/saudi-arabia/">Saudi Arabia</a></li>
-            <li><a href="/countries/">All countries →</a></li>
+            <li><a href="/countries/">All 24 countries →</a></li>
+          </ul>
+          <h4 style="margin-top:18px">Top products</h4>
+          <ul>
+            <li><a href="/importers/dates/">Dates importers</a></li>
+            <li><a href="/importers/almonds/">Almond importers</a></li>
+            <li><a href="/importers/olive-oil/">Olive oil importers</a></li>
+            <li><a href="/importers/coffee/">Coffee importers</a></li>
+            <li><a href="/importers/">All products →</a></li>
           </ul>
         </div>
         <div>
@@ -152,7 +163,11 @@ const fullTitle = path === "/" || title.length > 45 ? title : `${title} | ${SITE
             <li><a href="/pricing/">Pricing explained</a></li>
             <li><a href="/alternatives/">Alternatives compared</a></li>
             <li><a href="/blog/">Export guides</a></li>
+            <li><a href="/tools/export-price-calculator/">Export price calculator</a></li>
+            <li><a href="/food-trade-fairs-2027/">Food trade fairs 2027</a></li>
+            <li><a href="/tools/food-export-email-templates/">Email templates</a></li>
             <li><a href="/about/">About</a></li>
+            <li><a href="/editorial-policy/">Editorial policy</a></li>
             <li><a href="/contact/">Contact</a></li>
           </ul>
         </div>
@@ -163,5 +178,14 @@ const fullTitle = path === "/" || title.length > 45 ? title : `${title} | ${SITE
       </div>
     </div>
   </footer>
+  <div class="mobile-cta"><a class="btn btn-primary" href={LINKS.complete} rel="sponsored nofollow noopener" target="_blank" data-aff="mobile-sticky">Find food importers →</a></div>
+  <script is:inline>
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
+      if (!a) return;
+      var label = a.getAttribute('data-aff') || location.pathname;
+      if (typeof gtag === 'function') gtag('event', 'affiliate_click', { link_label: label, page_path: location.pathname });
+    });
+  </script>
 </body>
 </html>

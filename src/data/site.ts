@@ -10,7 +10,9 @@ export const SITE = {
   twitter: '@foodimporterslist',
   // Web3Forms key used by the contact form
   web3formsKey: '08126683-efd2-40c3-bf8a-028e374383c9',
-  updated: '2026-12-01',
+  updated: '2026-12-18',
+  // Google Analytics 4 measurement ID (e.g. 'G-XXXXXXX'). Leave empty to disable.
+  ga4: '',
 };
 
 // ---------- Affiliate (Avangate / 2Checkout) ----------
@@ -71,8 +73,9 @@ export const PLANS = [
 
 export const NAV = [
   { label: 'Databases', href: '/food-importers/' },
+  { label: 'Products', href: '/importers/' },
   { label: 'Countries', href: '/countries/' },
-  { label: 'Pricing', href: '/pricing/' },
   { label: 'Review', href: '/bestfoodimporters-review/' },
+  { label: 'Tools', href: '/tools/' },
   { label: 'Guides', href: '/blog/' },
 ];

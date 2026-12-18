@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+import { webPageSchema } from '../../lib/schema';
+const title = 'Food Export Email Templates: First Contact, Follow-Ups, Samples';
+const desc = 'Copy-ready email templates for food exporters: first contact with an importer, follow-ups, sample offer, trade fair meeting request and price list sending.';
+const templates = [
+  { t: '1. First contact with an importer', s: '[Product] from [Country] for [Company] – [one key benefit]', b: `Hello [First name],
+
+I noticed that [Company] distributes [similar products/brands] in [Country]. We produce [product] in [region], with [certification] and [capacity/MOQ].
+
+What makes us different: [one concrete point — origin, quality, price, private label].
+
+Would you be open to receiving our price list and samples?
+
+Best regards,
+[Name] – [Title], [Company]
+[Phone / WhatsApp] · [Website]` },
+  { t: '2. Follow-up (day 4–5)', s: 'Re: [Product] for [Company]', b: `Hello [First name],
+
+A quick follow-up on my previous message. We have just [new element: obtained a certification / launched a new pack / won an award].
+
+I can send two samples to your warehouse this week if relevant.
+
+Best regards,
+[Name]` },
+  { t: '3. Right person? (day 10–12)', s: 'Who handles [category] purchasing at [Company]?', b: `Hello [First name],
+
+I may not be writing to the right person. Could you tell me who is in charge of [category] purchasing at [Company]?
+
+Thank you very much,
+[Name]` },
+  { t: '4. Sample offer', s: 'Samples of [product] for [Company]', b: `Hello [First name],
+
+Thank you for your interest. We will ship [quantity] samples of [product] by [courier] on [date], together with the specification sheet, certificate of analysis and our price list ([Incoterm], [currency]).
+
+Could you confirm the delivery address and the person who will evaluate them?
+
+Best regards,
+[Name]` },
+  { t: '5. Trade fair meeting request', s: 'Meeting at [Fair] – [product] from [Country]', b: `Hello [First name],
+
+We will be exhibiting at [Fair] ([dates], hall [X], stand [Y]). I would be glad to show you [product] and discuss opportunities for [Company].
+
+Would [day/time] suit you for a 20-minute meeting?
+
+Best regards,
+[Name]` },
+  { t: '6. Closing email (day 20)', s: 'Closing the loop – [product]', b: `Hello [First name],
+
+I have not heard back, so I assume this is not a priority for [Company] right now. I will not insist.
+
+If your needs change, our offer for [product] remains open. Feel free to reach me anytime.
+
+Best regards,
+[Name]` },
+];
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Tools', href: '/tools/' }, { name: 'Email templates', href: '/tools/food-export-email-templates/' }]}
+  schema={[webPageSchema(title, desc, '/tools/food-export-email-templates/')]}>
+  <div class="wrap narrow prose" style="margin-top:28px">
+    <h1>Food export email templates</h1>
+    <p class="lead muted">Six short templates to contact importers and distributors. Personalise the brackets, keep it short, and send to purchasing managers rather than generic addresses.</p>
+    <p>Before using them, read our <a href="/blog/b2b-food-buyer-outreach-strategies/">B2B outreach strategy</a>. To find the right contacts, use the <a href="/food-importers/">category databases</a>.</p>
+    {templates.map((x) => (
+      <section class="card" style="margin:18px 0">
+        <h2 style="margin-top:0;font-size:1.2rem">{x.t}</h2>
+        <p><strong>Subject:</strong> {x.s}</p>
+        <pre style="white-space:pre-wrap;background:var(--bg-alt);padding:14px;border-radius:10px;font-family:inherit;font-size:.95rem">{x.b}</pre>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.previousElementSibling.innerText).then(()=>{this.textContent='Copied ✓'})">Copy text</button>
+      </section>
+    ))}
+    <h2>Best practices</h2>
+    <ul>
+      <li>One product, one benefit, one question per email.</li>
+      <li>No heavy attachments in the first message.</li>
+      <li>Send from a professional domain email address.</li>
+      <li>Respect opt-outs and data protection rules such as GDPR.</li>
+    </ul>
+  </div>
+  <div class="wrap"><CTA /></div>
+</Base>

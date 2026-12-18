@@ -45,6 +45,6 @@ export const articleSchema = (a: { title: string; description: string; path: str
   dateModified: a.modified,
   inLanguage: 'en',
   image: `${SITE.url}/og-default.png`,
-  author: { '@type': 'Organization', name: `${SITE.name} Editorial Team`, url: `${SITE.url}/about/` },
+  author: { '@type': 'Organization', name: `${SITE.name} Editorial Team`, url: `${SITE.url}/editorial-policy/` },
   publisher: { '@id': `${SITE.url}/#organization` },
 });

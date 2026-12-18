@@ -5,6 +5,7 @@ import CTA from '../components/CTA.astro';
 import { LINKS, STATS } from '../data/site';
 import { CATEGORIES, plus } from '../data/categories';
 import { COUNTRIES } from '../data/countries';
+import { PRODUCTS } from '../data/products';
 import { faqSchema, itemListSchema } from '../lib/schema';
 import { getCollection } from 'astro:content';
 
@@ -78,6 +79,14 @@ const desc = 'Find food importers, distributors and wholesalers worldwide. Compa
   </div>
 
   <section class="wrap">
+    <h2>Importers by product</h2>
+    <p class="muted">Looking for buyers of one specific product? Start here.</p>
+    <ul class="tags">
+      {PRODUCTS.map((p) => <li style="background:none;padding:0"><a href={`/importers/${p.slug}/`}>{p.kw ?? p.name} importers</a></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap">
     <h2>Find food importers by country</h2>
     <p class="muted">Market guides with regulations, trade fairs, import hubs and the food categories in highest demand.</p>
     <ul class="tags">
@@ -113,6 +122,16 @@ const desc = 'Find food importers, distributors and wholesalers worldwide. Compa
           <li>Companies preparing a trade fair such as SIAL, Anuga or Gulfood</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Free tools for exporters</h2>
+    <div class="grid grid-4">
+      <a class="card" href="/tools/export-price-calculator/"><h3>Export price calculator</h3><p>From EXW to shelf price in seconds.</p></a>
+      <a class="card" href="/food-trade-fairs-2027/"><h3>Trade fairs 2027</h3><p>Gulfood, Anuga, BIOFACH and more.</p></a>
+      <a class="card" href="/tools/food-export-email-templates/"><h3>Email templates</h3><p>Copy-ready outreach emails.</p></a>
+      <a class="card" href="/blog/incoterms-for-food-exporters/"><h3>Incoterms guide</h3><p>Which term to quote and why.</p></a>
     </div>
   </section>
 

@@ -171,3 +171,11 @@ form.contact { display: grid; gap: 14px; max-width: 560px; }
 form.contact label { font-weight: 600; font-size: .95rem; }
 form.contact input, form.contact textarea, form.contact select { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
 form.contact textarea { min-height: 140px; }
+
+/* sticky mobile CTA */
+.mobile-cta { display: none; }
+@media (max-width: 720px) {
+  .mobile-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); padding: 10px 16px; text-align: center; backdrop-filter: blur(6px); }
+  .mobile-cta .btn { width: 100%; }
+  body { padding-bottom: 72px; }
+}
